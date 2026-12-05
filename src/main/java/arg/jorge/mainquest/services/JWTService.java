@@ -1,8 +1,9 @@
 package arg.jorge.mainquest.services;
 
-import org.springframework.stereotype.Service;
 
-public interface JWTService extends Service {
+
+public interface JWTService {
+    public String PREFIX_TOKEN = "Bearer";
 
     public String login(String email);
 

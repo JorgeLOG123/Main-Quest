@@ -14,16 +14,15 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class JWTServicesImpl implements JWTService{
+public class JWTServicesImpl implements JWTService {
     private final String KEY_EMAIL = "email";
     private final String KEY_AUTHO = "authorization";
 
     @Autowired
     private JugadorServices jugadorServices;
 
-
     @Override
-    public String login(String email){
+    public String login(String email) {
         String token = null;
         Jugador jugador = this.jugadorServices.obtenerPorEmail(email, null);
 
@@ -34,25 +33,13 @@ public class JWTServicesImpl implements JWTService{
         return token;
     }
 
-    private  String buildToken(Jugador jugador){
+    private String buildToken(Jugador jugador) {
         return JWT.create()
-                .withKeyId("my-app-"+jugador.getId()+System.currentTimeMillis())
+                .withKeyId("my-app-" + jugador.getId() + "-" + System.currentTimeMillis())
                 .withExpiresAt(Instant.now().plusSeconds(300))
                 .withClaim(KEY_EMAIL, jugador.getEmail())
                 .withClaim(KEY_AUTHO, prepararPermisos(jugador))
                 .sign(Algorithm.HMAC512("my-password-secreta"));
-    }
-
-
-
-    @Override
-    public String value() {
-        return "";
-    }
-
-    @Override
-    public Class<? extends Annotation> annotationType() {
-        return null;
     }
 
     private List<String> prepararPermisos(Jugador jugador) {
@@ -62,5 +49,4 @@ public class JWTServicesImpl implements JWTService{
                 .map(p -> p.toString())
                 .collect(Collectors.toList());
     }
-
 }
