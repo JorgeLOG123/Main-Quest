@@ -1,9 +1,11 @@
 package arg.jorge.mainquest.security.filters;
 
+import arg.jorge.mainquest.services.JWTService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -22,12 +24,20 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
 
         filterChain.doFilter(request, response);
     }
-
     private boolean existsJwtToken(HttpServletRequest request) {
-        return true;
+        String header = fetchHeader(request);
+        return header != null && header.startsWith(JWTService.PREFIX_TOKEN);
     }
 
     private String fetchToken(HttpServletRequest request) {
-        return null;
+        String header = fetchHeader(request);
+
+        String[] segmentos = header.split(" ");
+
+        return segmentos[1];
+    }
+
+    private String fetchHeader(HttpServletRequest request) {
+        return request.getHeader(HttpHeaders.AUTHORIZATION);
     }
 }
