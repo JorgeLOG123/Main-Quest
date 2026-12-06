@@ -81,4 +81,14 @@ public class JWTServicesImpl implements JWTService {
                 .map(p -> new SimpleGrantedAuthority(p))
                 .collect(Collectors.toList());
     }
+
+
+    @Override
+    public boolean isValidToken(String token) {
+        DecodedJWT decodedToken = JWT.decode(token);
+
+        Instant instant = decodedToken.getExpiresAtAsInstant();
+
+        return Instant.now().isBefore(instant);
+    }
 }
