@@ -3,6 +3,9 @@ package arg.jorge.mainquest.config;
 import arg.jorge.mainquest.Enums.Rol;
 import arg.jorge.mainquest.controllers.*;
 import arg.jorge.mainquest.controllers.admins.AdminWebController;
+import arg.jorge.mainquest.controllers.rest.BaseAPIController;
+import arg.jorge.mainquest.controllers.rest.JugadorAPI;
+import arg.jorge.mainquest.controllers.rest.LoginAPI;
 import arg.jorge.mainquest.security.filters.JWTAuthorizationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -28,7 +31,7 @@ public class SecurityConfig {
                 .securityMatcher(BaseAPIController.BASE_URL + "/**")
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers(LoginAPI.LOGIN_URL).permitAll()
+                        .requestMatchers(LoginAPI.LOGIN_URL, JugadorAPI.SAVE_JUGADORES_URL).permitAll()
                         .anyRequest().authenticated())
                 .csrf(csrf -> csrf.disable())
                 .addFilterAfter(this.jwtFilter, BasicAuthenticationFilter.class)

@@ -1,4 +1,4 @@
-package arg.jorge.mainquest.controllers;
+package arg.jorge.mainquest.controllers.rest;
 
 import arg.jorge.mainquest.Validators.LoginFormValidator;
 import arg.jorge.mainquest.exceptions.JugadorNotFoundException;

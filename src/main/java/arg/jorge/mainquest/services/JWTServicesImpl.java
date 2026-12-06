@@ -14,6 +14,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.lang.annotation.Annotation;
 import java.time.Instant;
@@ -36,8 +37,8 @@ public class JWTServicesImpl implements JWTService {
     @Value("${jwt.secret.password}")
     private String secretPassword;
 
-
     @Override
+    @Transactional
     public String login(String email) {
         String token = null;
         Jugador jugador = this.jugadorServices.obtenerPorEmail(email, null);

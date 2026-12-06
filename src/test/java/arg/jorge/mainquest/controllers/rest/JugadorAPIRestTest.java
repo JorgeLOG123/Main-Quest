@@ -6,29 +6,26 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
 
-import arg.jorge.mainquest.controllers.JugadorAPI;
+
+// DESPUÉS
+import arg.jorge.mainquest.controllers.rest.JugadorAPI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import arg.jorge.mainquest.AbstractApiTest;
 import arg.jorge.mainquest.domain.Jugador;
 import arg.jorge.mainquest.dtos.JugadorDTO;
 import arg.jorge.mainquest.services.JugadorServices;
-import java.util.Base64;
 
-public class JugadorAPIRestTest extends AbstractApiTest {
+public class JugadorAPIRestTest extends SecuredAPIRestTest {
     private static final String NOMBRE = "jugadorTestApi";
     private static final String EMAIL = "jugador-test-api@test.com";
 
@@ -52,17 +49,10 @@ public class JugadorAPIRestTest extends AbstractApiTest {
     }
 
     @Test
-
     public void listarJugadoresDevuelveElJugadorRegistrado() {
-        URI uri = URI.create(LOCAL_SERVER + ":" + puerto() + JugadorAPI.LIST_JUGADORES_URL);
+        String token = login(EMAIL);
 
-        HttpRequest request = HttpRequest
-                .newBuilder(uri)
-                .GET()
-                .header(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
-                .header(HttpHeaders.AUTHORIZATION, "Basic " +                              // 👈 nueva
-                        Base64.getEncoder().encodeToString("test:test123".getBytes()))      // 👈 nueva
-                .build();
+        HttpRequest request = buildRequest(JugadorAPI.LIST_JUGADORES_URL, token);
 
         try {
             HttpResponse<String> response = HttpClient.newHttpClient()

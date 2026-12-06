@@ -1,4 +1,4 @@
-package arg.jorge.mainquest.controllers;
+package arg.jorge.mainquest.controllers.rest;
 
 public  abstract class BaseAPIController {
 

@@ -1,10 +1,8 @@
-package arg.jorge.mainquest.controllers;
+package arg.jorge.mainquest.controllers.rest;
 
 
 import arg.jorge.mainquest.Validators.RegistracionFormValidator;
-import arg.jorge.mainquest.domain.Jugador;
 import arg.jorge.mainquest.dtos.DTO;
-import arg.jorge.mainquest.dtos.JugadorDTO;
 import arg.jorge.mainquest.forms.RegistracionForm;
 import arg.jorge.mainquest.services.JugadorServices;
 import org.springframework.beans.factory.annotation.Autowired;
