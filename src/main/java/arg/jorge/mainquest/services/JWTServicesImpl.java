@@ -8,6 +8,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import groovy.lang.GString;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
@@ -28,6 +29,13 @@ public class JWTServicesImpl implements JWTService {
 
     @Autowired
     private JugadorServices jugadorServices;
+
+    @Value("${jwt.token.ttl.seconds}")
+    private Long tiempoVidaToken;
+
+    @Value("${jwt.secret.password}")
+    private String secretPassword;
+
 
     @Override
     public String login(String email) {
@@ -59,11 +67,11 @@ public class JWTServicesImpl implements JWTService {
     private String buildToken(Jugador jugador) {
         return JWT.create()
                 .withKeyId("my-app-" + jugador.getId() + "-" + System.currentTimeMillis())
-                .withExpiresAt(Instant.now().plusSeconds(300))
+                .withExpiresAt(Instant.now().plusSeconds(this.tiempoVidaToken))
                 .withClaim(KEY_ID, jugador.getId())
                 .withClaim(KEY_EMAIL, jugador.getEmail())
                 .withClaim(KEY_AUTHO, prepararPermisos(jugador))
-                .sign(Algorithm.HMAC512("my-password-secreta"));
+                .sign(Algorithm.HMAC512(this.secretPassword));
     }
 
     private List<String> prepararPermisos(Jugador jugador) {

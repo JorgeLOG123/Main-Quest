@@ -5,3 +5,8 @@ spring.datasource.password=TU_CONTRASEÑA
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 spring.thymeleaf.prefix=classpath:/html/
 spring.jpa.hibernate.ddl-auto=none
+
+
+# JWT CONFIGURATION
+jwt.token.ttl.seconds=500
+jwt.secret.password=TU_CLAVE_SECRETA
